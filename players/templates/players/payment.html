@@ -1,0 +1,54 @@
+{% extends 'players/base.html' %}
+{% block content %}
+<div class="container text-center mt-5">
+  <h3 class="mb-3">Complete Your Registration</h3>
+  <p>Pay <strong>₹100</strong> entry fee to register successfully.</p>
+
+  <button id="rzp-button1" class="btn btn-success btn-lg mt-3">Pay ₹100 Now</button>
+
+  <form id="razorpay-form" method="post" action="{% url 'payment_success' %}">
+    {% csrf_token %}
+    <input type="hidden" name="razorpay_order_id" id="razorpay_order_id">
+    <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+    <input type="hidden" name="razorpay_signature" id="razorpay_signature">
+  </form>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "10000", // 100 INR = 100 * 100 paise
+    "currency": "INR",
+    "name": "PlayReg Cricket",
+    "description": "Player Registration Fee",
+    "image": "https://razorpay.com/favicon.png",
+    "order_id": "{{ payment.id }}",
+    "handler": function (response){
+        document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+        document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
+        document.getElementById('razorpay_signature').value = response.razorpay_signature;
+        document.getElementById('razorpay-form').submit();
+    },
+    "prefill": {
+        "name": "{{ player.name }}",
+        "email": "test@example.com",
+        "contact": "{{ player.mobile }}"
+    },
+    "theme": {
+        "color": "#198754"
+    },
+    "method": {
+        "upi": true,        // ✅ Enable UPI
+        "card": true,       // ✅ Enable Cards
+        "netbanking": true, // ✅ Enable Netbanking
+        "wallet": true      // ✅ Enable wallets like Paytm, Freecharge etc.
+    }
+};
+var rzp1 = new Razorpay(options);
+document.getElementById('rzp-button1').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+</script>
+{% endblock %}

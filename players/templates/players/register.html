@@ -1,0 +1,46 @@
+{% extends 'players/base.html' %}
+{% load form_tags %}
+{% block title %}Player Registration{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3 class="text-center mb-4">🏏 Cricket Player Registration</h3>
+
+            <form method="POST" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="id_name" class="form-label">Player Name <span class="required-star">*</span></label>
+                    {{ form.name|add_class:"form-control" }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_village" class="form-label">Player Village <span class="required-star">*</span></label>
+                    {{ form.village|add_class:"form-control" }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_photo" class="form-label">Player Photo <span class="required-star">*</span></label>
+                    {{ form.photo|add_class:"form-control" }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_mobile" class="form-label">Mobile Number <span class="required-star">*</span></label>
+                    {{ form.mobile|add_class:"form-control" }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_player_type" class="form-label">Player Type <span class="required-star">*</span></label>
+                    {{ form.player_type|add_class:"form-select" }}
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success btn-lg">Register & Pay ₹100</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'players/base.html' %}
+
+{% block title %}Registration Successful{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <div class="card p-5 mx-auto" style="max-width: 500px;">
+        <h2 class="text-success mb-3">🎉 Registration Successful!</h2>
+        <p>Thank you for registering for the tournament.</p>
+        <a href="{% url 'register_player' %}" class="btn btn-primary mt-3">Register Another Player</a>
+    </div>
+</div>
+{% endblock %}
