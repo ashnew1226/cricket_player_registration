@@ -1,4 +1,5 @@
 {% extends 'players/base.html' %}
+{% load static %}
 {% load form_tags %}
 {% block title %}Player Registration{% endblock %}
 
@@ -6,12 +7,21 @@
 <div class="row justify-content-center">
     <div class="col-md-6">
         <div class="card p-4">
-            <h3 class="text-center mb-4">🏏 Cricket Player Registration</h3>
+            <h3 class="text-center mb-4">🏏 Birthday Big Bash League 🏏</h3>
+            <h5 class="text-center mb-4">Cricket Player Registration</h5>
+
+            <!-- UPI QR -->
+            <div class="text-center mb-4">
+                <p>Scan the QR below to pay ₹100 entry fee:</p>
+                <img src="{% static 'players/my_scanner.jpg' %}" alt="Pay ₹100 via UPI" class="img-fluid" style="height: 232px; width: 184px;">
+
+                <p>Or pay to UPI ID: <b>ashishdede@okaxis</b></p>
+            </div>
 
             <form method="POST" enctype="multipart/form-data" novalidate>
                 {% csrf_token %}
 
-                <div class="mb-3">
+                <div class="mb-3">  
                     <label for="id_name" class="form-label">Player Name <span class="required-star">*</span></label>
                     {{ form.name|add_class:"form-control" }}
                 </div>
@@ -34,6 +44,11 @@
                 <div class="mb-3">
                     <label for="id_player_type" class="form-label">Player Type <span class="required-star">*</span></label>
                     {{ form.player_type|add_class:"form-select" }}
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_txn_id" class="form-label">UPI Transaction ID <span class="required-star">*</span></label>
+                    {{ form.txn_id|add_class:"form-control" }}
                 </div>
 
                 <div class="d-grid">

@@ -5,7 +5,6 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('register/', views.register_player, name='register_player'),
-    path('payment-success/', views.payment_success, name='payment_success'),
 
 ]
 

@@ -115,6 +115,9 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
+STATICFILES_DIRS = [
+    BASE_DIR / "static",  # or os.path.join(BASE_DIR, "static") in older versions
+]
 
 STATIC_URL = 'static/'
 
@@ -124,5 +127,4 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
-RAZORPAY_KEY_ID = "rzp_test_RTVICrWH4cvwpM"
-RAZORPAY_KEY_SECRET = "ol7yotf5ELNEtUvAucogqMcF"
+

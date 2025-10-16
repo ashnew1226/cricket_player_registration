@@ -16,8 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path,include
+from players.views import register_player
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', register_player, name='home'),
     path('', include('players.urls')),
 ]
